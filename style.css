@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    background: #050605;
+    color: #f2f3f2;
+    font-family:
+        "Inter",
+        "Segoe UI",
+        system-ui,
+        -apple-system,
+        sans-serif;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #3a3d3b #090a09;
+}
+
+body::-webkit-scrollbar {
+    width: 4px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #090a09;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #3a3d3b;
+}
+
+#scene-wrap {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+    background: #050605;
+}
+
+#canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+#canvas.dragging {
+    cursor: grabbing;
+}
+
+#scroll-space {
+    position: relative;
+    width: 100%;
+    height: 900vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#hud {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#inspect-controls {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: auto;
+}
+
+#inspect-controls button {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(14, 15, 14, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #e4e6e5;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+#inspect-controls button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+#part-indicator {
+    position: absolute;
+    left: 6vw;
+    bottom: 12vh;
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#part-indicator.hidden {
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+.part-line {
+    width: 2px;
+    background: linear-gradient(180deg, #ffffff 0%, #6d706e 100%);
+}
+
+.part-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#part-index {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    color: #9da19e;
+    text-transform: uppercase;
+}
+
+#part-name {
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ffffff;
+    text-transform: uppercase;
+    line-height: 1.05;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+}
+
+#part-sub {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: #c5c9c6;
+    text-transform: uppercase;
+}
+
+#progress-track {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 36vh;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+#progress-bar {
+    width: 100%;
+    height: 0%;
+    background: #ffffff;
+}
+
+#phase-dots {
+    position: absolute;
+    right: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 36vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1a1c1b;
+    border: 1px solid #6b6e6c;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.dot.active {
+    background: #ffffff;
+    border-color: #ffffff;
+    transform: scale(1.3);
+}
+
+@media (max-width: 720px) {
+    #inspect-controls {
+        top: 14px;
+        right: 14px;
+        gap: 6px;
+    }
+
+    #inspect-controls button {
+        width: 30px;
+        height: 30px;
+    }
+
+    #part-indicator {
+        left: 20px;
+        bottom: 34px;
+        gap: 12px;
+    }
+
+    #progress-track {
+        right: 14px;
+        height: 28vh;
+    }
+
+    #phase-dots {
+        right: 9px;
+        height: 28vh;
+    }
+}
